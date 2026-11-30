@@ -6,6 +6,7 @@
 # 2026-09-26 - Change indentaiton from 3 spaces to 4
 # 2026-11-26 - Change from pyfmi to oms
 # 2026-11-26 - Temporarily use timeDiscreteStates for the states
+# 2026-11-30 - Play with options - setLoggingInterval in order to have t_samp 0.033 and correctimulations
 #------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -62,8 +63,8 @@ else:
 simulationTime = 12.0
 
 # Options
-#options = []
-options = ['self.model.setLoggingInterval(self.simulationTime/10)']]
+options = []
+#options = ['self.model.setLoggingInterval(self.simulationTime/10)']]
 #opts_fast = ['self.model.setLoggingInterval(0.5)']
 
 # Dictionary of time discrete states
