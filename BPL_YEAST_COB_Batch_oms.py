@@ -7,6 +7,7 @@
 # 2026-11-26 - Change from pyfmi to oms
 # 2026-11-26 - Temporarily use timeDiscreteStates for the states
 # 2026-11-30 - Play with options - setLoggingInterval in order to have t_samp 0.033 and correctimulations
+# 2026-12-02 - Now timeDiscreteState is back to {} and fmu_explore_oms got its proper initialization of stateValue
 #------------------------------------------------------------------------------------------------------------------
 
 #--------------------------------------------------------------------------------------------------
@@ -68,7 +69,7 @@ options = []
 #opts_fast = ['self.model.setLoggingInterval(0.5)']
 
 # Dictionary of time discrete states
-timeDiscreteStates = {'bioreactor.V':1.0, 'bioreactor.m[1]':2.0, 'bioreactor.m[2]':10.0, 'bioreactor.m[3]':3.0}
+timeDiscreteStates = {}
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ['bioreactor', 'bioreactor.culture']
