@@ -3,6 +3,7 @@
 #------------------------------------------------------------------------------------------------------------------
 # 2026-08-24 - Created from earlier work started 2022-11-21
 # 2026-09-26 - Change indentaiton from 3 spaces to 
+# 2026-12-09 - Change to time_discrete_states, section Clean-up at the end with delete model, change to model
 #------------------------------------------------------------------------------------------------------------------
 
 # Setup framework
@@ -25,7 +26,7 @@ if platform.system() == 'Windows':
    flag_vendor = 'JM'
    flag_type = 'CS'
    fmu_model ='BPL_YEAST_COB_Batch_windows_jm_cs.fmu'        
-   model_description = read_model_description(fmu_model)  
+   model = read_model_description(fmu_model)  
 elif platform.system() == 'Linux':
    flag_vendor = 'OM'
    flag_type = 'ME'
@@ -36,7 +37,7 @@ elif platform.system() == 'Linux':
          model = load_fmu(fmu_model, log_level=0) 
       if flag_type in ['ME','me']:         
          fmu_model ='BPL_YEAST_COB.Batch_linux_om_me.fmu'    
-      model_description = read_model_description(fmu_model) 
+         model = read_model_description(fmu_model) 
    else:    
       print('There is no FMU for this platform')
 
@@ -52,7 +53,7 @@ else:
   
 # Provide various MSL and BPL versions
 if flag_vendor in ['JM', 'jm']:
-   constants = [v for v in model_description.modelVariables if v.causality == 'local'] 
+   constants = [v for v in model.modelVariables if v.causality == 'local'] 
    MSL_usage = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'MSL.usage' in x[0]][0]   
    MSL_version = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'MSL.version' in x[0]][0]
    BPL_version = [x[1] for x in [(constants[k].name, constants[k].start) for k in range(len(constants))] if 'BPL.version' in x[0]][0] 
@@ -69,7 +70,7 @@ else:
 simulationTime = 12.0
 
 # Dictionary of time discrete states
-timeDiscreteStates = {} 
+time_discrete_states = {} 
 
 # Define a minimal compoent list of the model as a starting point for describe('parts')
 component_list_minimum = ['bioreactor', 'bioreactor.culture']
@@ -122,3 +123,9 @@ ax = []
 
 # Create list of pens for the diagrams
 lines = ['-','--',':','-.']
+
+#------------------------------------------------------------------------------------------------------------------
+#  Clean-up
+#------------------------------------------------------------------------------------------------------------------
+
+del model

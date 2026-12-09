@@ -5,6 +5,7 @@
 # 2026-09-26 - Brought in matplotlib.pylot since used here and also numpy
 # 2026-09-26 - Change indentaiton from 3 spaces to 4 using black
 # 2026-10-24 - Added clean-up section at the end
+# 2026-12-09 - Modified describe_parts() by eliminating the parametr model_list_minimum
 # ------------------------------------------------------------------------------------------------------------------
 
 # --------------------------------------------------------------------------------------------------
@@ -160,27 +161,8 @@ def describe(name, decimals=3):
     if name == "culture":
         print("Saccharomyces cerevisae - default parameters for strain H1022")
 
-    elif name in ["broth", "liquidphase", "media"]:
-        X = model.get("liquidphase.X")[0]
-        X_description = model.get_variable_description("liquidphase.X")
-        X_mw = model.get("liquidphase.mw[1]")[0]
-
-        G = model.get("liquidphase.G")[0]
-        G_description = model.get_variable_description("liquidphase.G")
-        G_mw = model.get("liquidphase.mw[2]")[0]
-
-        E = model.get("liquidphase.E")[0]
-        E_description = model.get_variable_description("liquidphase.E")
-        E_mw = model.get("liquidphase.mw[3]")[0]
-
-        print("Reactor broth substances included in the model")
-        print()
-        print(X_description, "  index = ", X, "molecular weight = ", X_mw, "Da")
-        print(G_description, "index = ", G, "molecular weight = ", G_mw, "Da")
-        print(E_description, "index = ", E, "molecular weight = ", E_mw, "Da")
-
     elif name in ["parts"]:
-        describe_parts(component_list_minimum)
+        describe_parts()
 
     elif name in ["MSL"]:
         describe_MSL()
@@ -201,9 +183,9 @@ FMU_explore_info()
 #------------------------------------------------------------------------------------------------------------------
 
 del parValue, parLocation, parCheck, keyVariables
-del model_description, fmu_model, fmu_process_diagram
+del fmu_model, fmu_process_diagram, component_list_minimum
 del MSL_usage, MSL_version, BPL_version
-del opts_std, simulationTime, timeDiscreteStates
+del opts_std, simulationTime, time_discrete_states
 del flag_type, flag_vendor
 del lines
 
